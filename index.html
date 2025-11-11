@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cashback Offer Banner (Responsive)</title>
+    <style>
+        :root {
+            --accent1: #ff3f6c;
+            --accent2: #ff3f6c;
+            --bg: #fff7fb;
+            --text: #111827;
+            --muted: #6b7280;
+            --card-shadow: 0 8px 30px rgba(16, 24, 40, 0.08);
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+            background: var(--bg);
+            color: var(--text);
+            padding: 18px
+        }
+
+        /* container */
+        .cashback-card {
+            max-width: 980px;
+            margin: 0 auto;
+            background: linear-gradient(120deg, var(--accent1), var(--accent2));
+            color: white;
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .cashback-left {
+            flex: 1;
+            min-width: 0
+        }
+
+        .cashback-right {
+            width: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .headline {
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 6px;
+        }
+
+        .sub {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.92);
+            margin-bottom: 10px;
+        }
+
+        .badge-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        .cashback-badge {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 8px 10px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            display: inline-flex;
+            gap: 8px;
+            align-items: center
+        }
+
+        .badge-amount {
+            background: rgba(255, 255, 255, 0.18);
+            padding: 6px 10px;
+            border-radius: 8px
+        }
+
+        .small {
+            font-size: 12px;
+            opacity: 0.95
+        }
+
+        .cta {
+            margin-top: 12px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, 0.9) 100%);
+            color: var(--accent1);
+            border: none;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 9px 12px;
+            border-radius: 12px;
+            cursor: pointer
+        }
+
+        .cashback-right .coin {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 12px
+        }
+
+        .coin-amt {
+            font-size: 22px;
+            font-weight: 800
+        }
+
+        .coin-sub {
+            font-size: 12px;
+            opacity: 0.95
+        }
+
+        /* modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px
+        }
+
+        .modal {
+            background: white;
+            width: 100%;
+            max-width: 520px;
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 20px 60px rgba(2, 6, 23, 0.45);
+        }
+
+        .modal h3 {
+            margin: 0 0 8px 0
+        }
+
+        .steps {
+            margin-top: 8px
+        }
+
+        .step {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            margin-bottom: 10px
+        }
+
+        .step .num {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: linear-gradient(90deg, var(--accent2), var(--accent1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px
+        }
+
+        /* responsive */
+        @media (max-width:720px) {
+            .cashback-card {
+                flex-direction: column;
+                padding: 14px
+            }
+
+            .cashback-right {
+                width: 100%
+            }
+
+            .coin {
+                width: 110px;
+                height: 110px
+            }
+
+            .headline {
+                font-size: 16px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="cashback-card" role="region" aria-label="Cashback offer banner">
+        <img src="Meesho_logo.png" alt="Meesho Logo" style="width:80px; margin-bottom:12px; display:block;">
+        <div class="cashback-left">
+            <div class="headline">Get Cashback up to <span id="cb-high">₹50</span> when you add a review!</div>
+            <div class="sub">Share your honest review and receive cashback within 7 days. Valid for first 200 reviewers.
+                T&amp;C apply.</div>
+
+            <div class="badge-row">
+                <div class="cashback-badge">
+                    <div class="small">Cashback Range</div>
+                    <div class="badge-amount">₹<span id="cb-min">10</span> - ₹<span id="cb-max">50</span></div>
+                </div>
+
+                <div class="cashback-badge">
+                    <div class="small">Review Required</div>
+                    <div class="badge-amount">Upload Photo + 50★ Rating</div>
+                </div>
+            </div>
+
+            <div class="cta">
+                <button class="btn-primary" id="claimBtn">Claim Cashback</button>
+                <button class="btn-outline" id="howBtn">How it works</button>
+            </div>
+
+            <div class="small" style="margin-top:10px; opacity:0.95">Note: Cashback will be credited to the buyer's
+                Paytm/Bank/Wallet linked with Meesho within 7 days after verification.</div>
+        </div>
+
+        <div class="cashback-right">
+            <div class="coin" aria-hidden="true">
+                <div class="coin-amt">₹<span id="coinAmt">50</span></div>
+                <div class="coin-sub">Cashback</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-backdrop" id="modal">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <h3 id="modalTitle">How to claim your cashback</h3>
+            <p class="small" style="color:#374151; margin-top:6px">Follow these quick steps after placing the order:</p>
+            <div class="steps">
+                <div class="step">
+                    <div class="num">1</div>
+                    <div><strong>Place & receive the order</strong>
+                        <div class="small">Buy the product from the listing and confirm delivery.</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="num">2</div>
+                    <div><strong>Add a 5★ review with photo</strong>
+                        <div class="small">Open your Meesho order, add a review and upload a photo wearing the product.
+                        </div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="num">3</div>
+                    <div><strong>Claim cashback</strong>
+                        <div class="small">Click the "Claim Cashback" button below and submit your order ID & screenshot
+                            of the review.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn-primary" id="openClaim">Submit Claim</button>
+                <button class="btn-outline" id="closeModal">Close</button>
+            </div>
+
+            <p class="small" style="margin-top:12px; color:#6b7280">Terms: Cashback valid only for genuine reviews.
+                Seller reserves the right to verify reviews. Maximum cashback per user ₹50. Offer valid while stocks
+                last.</p>
+        </div>
+    </div>
+
+    <script>
+        // dynamic values - change these as per campaign
+        const MIN = 10;
+        const MAX = 50;
+        const HIGHEST = MAX;
+
+        document.getElementById('cb-min').innerText = MIN;
+        document.getElementById('cb-max').innerText = MAX;
+        document.getElementById('cb-high').innerText = '₹' + HIGHEST;
+        document.getElementById('coinAmt').innerText = HIGHEST;
+
+        const modal = document.getElementById('modal');
+        document.getElementById('howBtn').addEventListener('click', () => modal.style.display = 'flex');
+        document.getElementById('claimBtn').addEventListener('click', () => modal.style.display = 'flex');
+        document.getElementById('closeModal').addEventListener('click', () => modal.style.display = 'none');
+
+        // Submit claim button - open an external link or mailto (customize as needed)
+        document.getElementById('openClaim').addEventListener('click', () => {
+            // change below to the way you want to receive claims: whatsapp, form link or mailto
+            const mail = 'mailto:sales.gurukrupatextiles@gmail.com?subject=Cashback%20Claim&body=Order%20ID%3A%0AReview%20Screenshot%3A%0AComments%3A';
+            window.location.href = mail;
+        });
+
+        // Accessibility: close modal on Esc
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.style.display = 'none'; });
+    </script>
+
+</body>
+
+</html>
